@@ -164,6 +164,18 @@ The CRM accepts requests only from `*.glabol.com` pages, so a local test copy ca
 
 Leads also go to the Google Sheet when `SHEET_URL` is set (URL-encoded POST, `no-cors`). `WEBHOOK_URL` remains an optional third destination for the full JSON payload.
 
+
+## Google test page: /lp2/ (6 Dec 2026)
+
+`https://vietnam-trip.glabol.com/lp2/` is a separate page for the Google Search test campaign. The Meta form page at the root (`/`) and `/thank-you/` are unchanged.
+
+- Built from the Dubai Google test page (dubai.glabol.com/?lp=2): hero with the form on the first screen (name + mobile), subheadline "Start planning your Vietnam trip with a local travel specialist", button "Plan my Vietnam Trip", no "Free quote" badge, WhatsApp buttons that ask for name + mobile first, one popup per visit (30 s or after the places section), four real Vietnam Google reviews, the owner-confirmed promises (exact hotel names in writing, veg and Jain meals, one WhatsApp contact), price "starts @ ₹40,999/- per person, international flights not included". No Hanoi, Da Nang or trip length, and no cost-breakdown or pay-in-parts claims (owner, 3 Dec 2026).
+- Headline follows the search keyword (`kw`): "Vietnam Packages from India" for city/India searches, "Vietnam Honeymoon & Couple Packages", "Vietnam Family Packages", otherwise "Vietnam Tour Packages".
+- Leads go to the Glabol CRM and the "Glabol Vietnam Leads" sheet like the root page. In the sheet, **Ad** = `Google LP2 hero`, `Google LP2 popup`, `Google LP2 popup (whatsapp)` or `Google LP2 popup (auto)`; **Content** = `kw: <search keyword>`; **Page** has the full link with the click ID. The thank-you answers (month, travellers, budget fit, timeline, call time) go to the CRM, because this sheet's script has no update path.
+- Tracking: the page pushes `lead_form_submit` (with the phone for enhanced conversions) and `thank_you_page_view` on the page itself after the CRM accepts the lead, the same events the GTM container already uses (Google Ads "Submit lead form", GA4 generate_lead, Meta Lead).
+- Test without sending anything: add `?nosend=1` (GTM doesn't load, no CRM or sheet post).
+- Photos in `lp2/img/` are compressed copies of `assets/`. `noindex` keeps the page out of Google search results.
+
 ## Hosting: vietnam-trip.glabol.com
 
 This uses the same setup as kashmir.glabol.com and himachal.glabol.com:
